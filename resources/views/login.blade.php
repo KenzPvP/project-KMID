@@ -55,8 +55,7 @@
                         <h2 class="text-2xl sm:text-3xl font-bold text-[#1F1F1F] tracking-tight">Login</h2>
                         <p class="text-xs sm:text-sm text-[#707070] mt-1.5 mb-6 sm:mb-8 font-normal">Gunakan email dan kata sandi akun KMID kamu.</p>
 
-                        <form action="{{ route('login') }}" method="POST" class="space-y-4">
-                            @csrf
+                        <form id="login-form" action="{{ route('joinKMID') }}" method="GET" class="space-y-4">
                             
                             <!-- Email Field -->
                             <div>
@@ -67,7 +66,7 @@
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                                         </svg>
                                     </div>
-                                    <input type="email" id="email" name="email" required placeholder="Masukkan email kamu" class="w-full pl-11 pr-4 py-3 bg-white border border-[#E2E8F0] rounded-xl text-sm text-[#1F1F1F] placeholder-[#9CA3AF] focus:outline-none focus:border-[#004ADA] focus:ring-2 focus:ring-blue-500/20 transition-all">
+                                    <input type="email" id="email" required placeholder="Masukkan email kamu" class="w-full pl-11 pr-4 py-3 bg-white border border-[#E2E8F0] rounded-xl text-sm text-[#1F1F1F] placeholder-[#9CA3AF] focus:outline-none focus:border-[#004ADA] focus:ring-2 focus:ring-blue-500/20 transition-all">
                                 </div>
                             </div>
 
@@ -75,7 +74,7 @@
                             <div>
                                 <label for="password" class="block text-sm font-medium text-[#1F1F1F] mb-1.5">Kata Sandi</label>
                                 <div class="relative">
-                                    <input type="password" id="password" name="password" required placeholder="Masukkan kata sandi" class="w-full pl-4 pr-11 py-3 bg-white border border-[#E2E8F0] rounded-xl text-sm text-[#1F1F1F] placeholder-[#9CA3AF] focus:outline-none focus:border-[#004ADA] focus:ring-2 focus:ring-blue-500/20 transition-all">
+                                    <input type="password" id="password" required placeholder="Masukkan kata sandi" class="w-full pl-4 pr-11 py-3 bg-white border border-[#E2E8F0] rounded-xl text-sm text-[#1F1F1F] placeholder-[#9CA3AF] focus:outline-none focus:border-[#004ADA] focus:ring-2 focus:ring-blue-500/20 transition-all">
                                     <button type="button" id="toggle-password" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#9CA3AF] hover:text-[#1F1F1F] transition-colors focus:outline-none" aria-label="Toggle password visibility">
                                         <svg id="eye-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
@@ -126,6 +125,14 @@
             const toggleBtn = document.getElementById('toggle-password');
             const passInput = document.getElementById('password');
             const eyeIcon = document.getElementById('eye-icon');
+            const loginForm = document.getElementById('login-form');
+
+            if (loginForm) {
+                loginForm.addEventListener('submit', (event) => {
+                    event.preventDefault();
+                    window.location.assign(loginForm.action);
+                });
+            }
             
             if (toggleBtn && passInput && eyeIcon) {
                 toggleBtn.addEventListener('click', () => {

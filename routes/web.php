@@ -38,6 +38,10 @@ Route::get('/oprec', function () {
     return view('open-recruitment');
 })->name('oprec');
 
+Route::get('/joinKMID', function () {
+    return view('joinKMID');
+})->name('joinKMID');
+
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/', function () {
         return redirect()->route('admin.pendaftar.index');
