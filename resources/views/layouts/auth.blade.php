@@ -11,10 +11,10 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="antialiased text-[#1F1F1F] bg-white selection:bg-[#004ADA] selection:text-white font-['Plus_Jakarta_Sans',sans-serif] overflow-x-hidden w-full">
-    <div class="min-h-screen flex flex-col justify-between relative overflow-hidden bg-white w-full">
+<body class="antialiased text-[#1F1F1F] bg-[#F7F8FC] selection:bg-[#004ADA] selection:text-white font-['Plus_Jakarta_Sans',sans-serif] overflow-x-hidden w-full">
+    <div class="min-h-screen flex flex-col justify-between relative overflow-hidden bg-[#F7F8FC] w-full">
         <div class="absolute inset-0 pointer-events-none overflow-hidden select-none z-0" aria-hidden="true">
-            <img src="{{ asset('images/desainKMID/Hi-fi-design/Background_auth.png') }}" alt="" class="w-full h-full object-cover object-top">
+            <img src="{{ asset('images/desainKMID/Hi-fi-design/Background_auth.png') }}" alt="" class="w-full h-[122%] object-cover object-top">
         </div>
 
         @include('layouts.navbar')
